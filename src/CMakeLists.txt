@@ -38,30 +38,6 @@ endif()
 # config.h
 # ---
 
-file(READ "${PROJECT_SOURCE_DIR}/COPYING" license)
-string(STRIP "${license}" license)
-string(APPEND license "\n\n\nThis version of Bitwuzla is linked against the following\n"
-  "third party libraries. For copyright information of each\n"
-  "library see the corresponding url.")
-function(add_license name url)
-  set(license "${license}\n\n  ${name}\n  ${url}" PARENT_SCOPE)
-endfunction()
-if(BZLA_CADICAL)
-  add_license(CaDiCaL https://github.com/arminbiere/cadical)
-endif()
-add_license("GMP - GNU Multiple Precision Arithmetic Library" https://gmplib.org)
-add_license("MPFR - GNU Multiple Precision Floating-Point Realiable Library" https://www.mpfr.org)
-if(BZLA_CRYPTOMINISAT)
-  add_license(CryptoMiniSat https://github.com/msoos/cryptominisat)
-endif()
-if(BZLA_KISSAT)
-  add_license(Kissat https://github.com/arminbiere/kissat)
-endif()
-add_license(SymFPU https://github.com/martin-cs/symfpu)
-string(REPLACE "\\" "\\\\" license "${license}")
-string(REPLACE "\"" "\\\"" license "${license}")
-string(REPLACE "\n" "\\n" license "${license}")
-
 find_package(Git QUIET)
 if(BZLA_VERSION MATCHES "-dev$")
   set(is_dev_version true)
@@ -73,7 +49,6 @@ set(content "")
 foreach(kv
     "version=${BZLA_VERSION}"
     "is_dev_version=${is_dev_version}"
-    "license=${license}"
     "os=${CMAKE_SYSTEM_NAME}"
     "cc=${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION}"
     "cxx=${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
