@@ -13,7 +13,12 @@
 
 namespace bzla::config {
 
-static constexpr bool is_debug_build = @is_debug_build@;
+static constexpr bool is_debug_build = 
+#ifdef BZLA_DEBUG_BUILD
+    true;
+#else
+    false;
+#endif
 /**
  * True if linked against our patched, bundled CaDiCaL. False for a system-wide
  * CaDiCaL, which lacks the patch that allows observing variables weakened by

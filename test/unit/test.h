@@ -23,7 +23,7 @@ namespace bzla::test {
 /**
  * True if linked against our patched, bundled CaDiCaL and Kissat. Same as
  * config::cadical_patched and config::kissat_patched, which unit tests can not
- * include (see test/unit/meson.build).
+ * include (see test/unit/CMakeLists.txt).
  */
 #ifdef BZLA_CADICAL_PATCHED
 inline constexpr bool cadical_patched = true;

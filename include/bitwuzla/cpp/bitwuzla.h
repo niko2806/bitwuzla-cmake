@@ -11,6 +11,7 @@
 #ifndef BITWUZLA_API_CPP_H_INCLUDED
 #define BITWUZLA_API_CPP_H_INCLUDED
 
+#include <type_traits>
 #include <bitwuzla/cpp/sat_solver.h>
 #include <bitwuzla/cpp/terminator.h>
 #include <bitwuzla/enums.h>
@@ -387,6 +388,17 @@ class Options
    * @param value The option value.
    */
   void set(Option option, uint64_t value);
+
+  /**
+   * Set boolean option.
+   *
+   * Needed with clang-cl, where `false` also converts to `const char*`.
+   */
+  template <class T, std::enable_if_t<std::is_same_v<T, bool>, int> = 0>
+  void set(Option option, T value)
+  {
+    set(option, static_cast<uint64_t>(value));
+  }
   /**
    * Set option value for options with different modes.
    *

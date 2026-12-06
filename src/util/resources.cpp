@@ -10,7 +10,7 @@
 
 #include "util/resources.h"
 
-#if defined(__WIN32)
+#if defined(_WIN32)
 
 // clang-format off
 #include <windows.h>

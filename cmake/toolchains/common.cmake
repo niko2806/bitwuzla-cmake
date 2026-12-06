@@ -1,0 +1,31 @@
+# bzla_cross_toolchain(<target triple> <emulator name>...)
+macro(bzla_cross_toolchain triple)
+  option(BZLA_CLANG "Cross compile with Clang" OFF)
+  list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES BZLA_CLANG)
+
+  if(BZLA_CLANG)
+    set(CMAKE_C_COMPILER clang)
+    set(CMAKE_CXX_COMPILER clang++)
+    set(CMAKE_C_COMPILER_TARGET ${triple})
+    set(CMAKE_CXX_COMPILER_TARGET ${triple})
+  else()
+    set(CMAKE_C_COMPILER ${triple}-gcc)
+    set(CMAKE_CXX_COMPILER ${triple}-g++)
+  endif()
+
+  list(APPEND CMAKE_FIND_ROOT_PATH /usr/${triple})
+  set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+  set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+  set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+  # BOTH, so that CMAKE_PREFIX_PATH can point to a cross compiled bitwuzla.
+  set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)
+
+  # Used by ctest to run target executables.
+  find_program(BZLA_EMULATOR NAMES ${ARGN})
+  if(BZLA_EMULATOR)
+    set(CMAKE_CROSSCOMPILING_EMULATOR "${BZLA_EMULATOR}")
+    if(BZLA_EMULATOR MATCHES "qemu")
+      list(APPEND CMAKE_CROSSCOMPILING_EMULATOR -L /usr/${triple})
+    endif()
+  endif()
+endmacro()
